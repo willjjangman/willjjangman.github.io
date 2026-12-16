@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - SAMBO INTERNATIONAL</title>
+  <meta name="description" content="SAMBO INTERNATIONAL 문의 및 연락처 정보">
+  <link rel="icon" type="image/png" href="images/ci-logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/ci-logo.png" alt="SAMBO INTERNATIONAL Logo">
+      </a>
+      <nav class="nav" id="nav">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link">
+            회사소개
+            <span class="nav-chevron"></span>
+          </a>
+          <div class="nav-dropdown">
+            <a href="index.html">개요</a>
+            <a href="ci.html">CI</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="products.html" class="nav-link">제품구매</a>
+        </div>
+        <div class="nav-item">
+          <a href="contact.html" class="nav-link active">Contact</a>
+        </div>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Page Hero ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">홈</a>
+        <span class="separator">›</span>
+        <span class="current">Contact</span>
+      </div>
+      <h1>Contact</h1>
+      <p>SAMBO INTERNATIONAL에 문의해 주세요. 신속하게 답변드리겠습니다.</p>
+    </div>
+  </section>
+
+  <!-- ===== Contact Section ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Contact Info -->
+        <div class="contact-info fade-in">
+          <h3>연락처 정보</h3>
+          <p>
+            제품 문의, 구매 상담, 기술 지원 등
+            SAMBO INTERNATIONAL에 궁금한 점이 있으시면
+            아래 연락처로 문의해 주세요.
+          </p>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <div class="contact-item-label">이메일</div>
+              <div class="contact-item-value">
+                <a href="mailto:rnd_mobility@sambomotors.com">rnd_mobility@sambomotors.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="contact-item-label">전화</div>
+              <div class="contact-item-value">
+                <a href="tel:02-6003-9900">02) 6003-9900</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">한국 사무소</div>
+              <div class="contact-item-value">서울특별시 (상세 주소 문의 시 안내)</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">🌐</div>
+            <div>
+              <div class="contact-item-label">ESWIN 공식 사이트</div>
+              <div class="contact-item-value">
+                <a href="https://www.eswin.com/" target="_blank" rel="noopener noreferrer">www.eswin.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div>
+              <div class="contact-item-label">업무 시간</div>
+              <div class="contact-item-value">월~금 09:00 - 18:00 (KST)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form fade-in fade-in-delay-2">
+          <h3>문의하기</h3>
+          <form id="contactForm" action="mailto:rnd_mobility@sambomotors.com" method="post" enctype="text/plain">
+            <div class="form-group">
+              <label class="form-label" for="name">이름 *</label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="성함을 입력하세요" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="company">회사명</label>
+              <input type="text" id="company" name="company" class="form-input" placeholder="소속 회사명">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">이메일 *</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="이메일 주소" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">전화번호</label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="연락처">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="subject">문의 유형</label>
+              <input type="text" id="subject" name="subject" class="form-input" placeholder="예: 제품 문의, 구매 상담, 기술 지원">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">문의 내용 *</label>
+              <textarea id="message" name="message" class="form-textarea" placeholder="문의 내용을 자세히 입력하세요" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">문의 보내기</button>
+            <div class="form-note">
+              ⚠️ 이 양식은 이메일 클라이언트를 통해 발송됩니다.
+              이메일이 열리지 않으면 <a href="mailto:rnd_mobility@sambomotors.com" style="color: var(--primary); font-weight: 600;">rnd_mobility@sambomotors.com</a> 으로 직접 문의해 주세요.
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="images/ci-logo.png" alt="SAMBO INTERNATIONAL">
+          </a>
+          <p>
+            반도체 소재, SiC 파워디바이스, 패키징, 차량용 모듈까지
+            글로벌 반도체 밸류체인 파트너
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>회사소개</h4>
+          <a href="index.html">개요</a>
+          <a href="ci.html">CI</a>
+        </div>
+        <div class="footer-col">
+          <h4>제품</h4>
+          <a href="products.html">제품구매</a>
+        </div>
+        <div class="footer-col">
+          <h4>연락처</h4>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 SAMBO INTERNATIONAL. All rights reserved.</span>
+        <span>삼보인터내셔널</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="맨 위로">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
