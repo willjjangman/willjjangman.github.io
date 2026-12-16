@@ -701,12 +701,28 @@ ul, ol {
 
 .ci-image-wrapper {
   position: relative;
-  background: var(--gray-100);
+  background: transparent;
   border-radius: var(--radius-lg);
   padding: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.ci-showcase-section {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 50%, var(--primary-dark) 100%);
+}
+
+.ci-showcase-section .ci-info h3 {
+  color: var(--white);
+}
+
+.ci-showcase-section .ci-info p {
+  color: rgba(255,255,255,0.7);
+}
+
+.ci-showcase-section .ci-color-label {
+  color: rgba(255,255,255,0.5);
 }
 
 .ci-image-wrapper img {
@@ -998,7 +1014,6 @@ ul, ol {
 
 .footer-brand .logo img {
   height: 36px;
-  filter: brightness(0) invert(1);
 }
 
 .footer-col h4 {
