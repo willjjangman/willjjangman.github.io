@@ -24,22 +24,45 @@
   const navToggle = document.getElementById('navToggle');
   const nav = document.getElementById('nav');
 
+  function isMobileNav() {
+    return window.matchMedia('(max-width: 768px)').matches;
+  }
+
+  function closeMobileNav() {
+    if (!navToggle || !nav) return;
+    navToggle.classList.remove('active');
+    nav.classList.remove('open');
+    document.body.style.overflow = '';
+    nav.querySelectorAll('.nav-item.open').forEach(function (item) {
+      item.classList.remove('open');
+    });
+  }
+
   function initMobileNav() {
     if (!navToggle || !nav) return;
 
-    navToggle.addEventListener('click', function () {
+    navToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
       navToggle.classList.toggle('active');
       nav.classList.toggle('open');
       // Prevent body scroll when menu is open
       document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+      if (!nav.classList.contains('open')) {
+        nav.querySelectorAll('.nav-item.open').forEach(function (item) {
+          item.classList.remove('open');
+        });
+      }
     });
 
-    // Close mobile menu when a nav link is clicked
+    // Close mobile menu when a destination link is clicked.
+    // Parent items with a dropdown only expand/collapse on mobile.
     nav.querySelectorAll('.nav-link, .nav-dropdown a').forEach(function (link) {
       link.addEventListener('click', function () {
-        navToggle.classList.remove('active');
-        nav.classList.remove('open');
-        document.body.style.overflow = '';
+        if (!isMobileNav()) return;
+        if (link.classList.contains('nav-link') && link.parentElement.querySelector('.nav-dropdown')) {
+          return;
+        }
+        closeMobileNav();
       });
     });
 
@@ -50,7 +73,7 @@
       if (link && item.querySelector('.nav-dropdown')) {
         link.addEventListener('click', function (e) {
           // On mobile, prevent default and toggle dropdown
-          if (window.innerWidth <= 768) {
+          if (isMobileNav()) {
             e.preventDefault();
             // Close other open dropdowns
             navItems.forEach(function (other) {
@@ -69,9 +92,7 @@
         !nav.contains(e.target) &&
         !navToggle.contains(e.target)
       ) {
-        navToggle.classList.remove('active');
-        nav.classList.remove('open');
-        document.body.style.overflow = '';
+        closeMobileNav();
       }
     });
   }
