@@ -138,6 +138,25 @@ ul, ol {
   padding: 8px 24px;
 }
 
+.header-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.header-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1;
+  text-align: right;
+}
+
 /* Logo */
 .logo-wrap {
   display: flex;
@@ -1190,6 +1209,14 @@ ul, ol {
     min-height: 84px;
     padding: 8px 16px;
     gap: 12px;
+  }
+
+  .header-tag {
+    display: none;
+  }
+
+  .header-end {
+    margin-left: 0;
   }
 
   .logo-wrap {
