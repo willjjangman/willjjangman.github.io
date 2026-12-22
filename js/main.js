@@ -182,7 +182,7 @@
         '문의 내용:\n' + message;
 
       const mailtoLink =
-        'mailto:rnd_mobility@sambomotors.com?subject=' +
+        'mailto:sales@sambointnl.com?subject=' +
         encodeURIComponent('[SAMBO INTERNATIONAL] ' + (subject || '문의') + ' - ' + name) +
         '&body=' + encodeURIComponent(mailtoBody);
 
