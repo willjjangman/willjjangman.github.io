@@ -155,6 +155,10 @@ ul, ol {
   white-space: nowrap;
   line-height: 1;
   text-align: right;
+  /* Align the text's right edge with the last nav-link's text (e.g. "Contact"),
+     not with the nav-link box: .header-end is flex-end aligned to the nav,
+     whose last link carries 18px right padding (see .nav-link). */
+  padding-right: 18px;
 }
 
 /* Logo */
@@ -171,6 +175,10 @@ ul, ol {
   align-items: flex-start;
   gap: 4px;
   flex-shrink: 0;
+  /* Shrink to the widest image (ci-logo.png) so auto margins align to the
+     CI edges in both header and footer (footer .logo would otherwise
+     stretch to the full .footer-brand column width). */
+  width: fit-content;
 }
 
 .logo-sub {
@@ -179,6 +187,9 @@ ul, ol {
   color: var(--primary);
   letter-spacing: 0.03em;
   margin-top: 2px;
+  /* Align left edge with ci-logo.png content (line 1):
+     14px left pad / 912px width = 1.54% of the CI image width. */
+  margin-left: 1.54%;
   white-space: nowrap;
 }
 
@@ -186,6 +197,9 @@ ul, ol {
   color: rgba(255,255,255,0.6);
   margin-top: 4px;
   margin-bottom: 4px;
+  /* Footer CI width is 209px, so 1.54% = 3.2px. Use px here because a
+     percentage would resolve against .footer-brand, not the CI image. */
+  margin-left: 3px;
 }
 
 .logo img {
@@ -196,6 +210,11 @@ ul, ol {
 
 .logo img.logo-group {
   height: 14px;
+  /* Right-align to ci-logo.png content right edge (line 2):
+     ci-logo right pad 46/912 = 5.04% vs group pad 2/417 = 0.48%,
+     so pull the right edge in by 4.56% of the CI width. */
+  margin-left: auto;
+  margin-right: 4.56%;
 }
 
 .logo-text {
@@ -1068,6 +1087,9 @@ ul, ol {
 
 .footer-brand .logo img.logo-group {
   height: 12px;
+  /* Footer CI width is 294px (36px height), so 4.56% = 13.4px. Use px here
+     because a percentage would resolve against .footer-brand, not the CI image. */
+  margin-right: 13px;
 }
 
 .footer-col h4 {
@@ -1392,13 +1414,6 @@ ul, ol {
     flex-wrap: wrap;
   }
 
-  .process-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .application-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1426,19 +1441,6 @@ ul, ol {
     padding: 14px 18px;
   }
 
-  .process-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .job-card-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .application-info {
-    padding: 28px;
-  }
 }
 
 /* --- Hero Badge Sub --- */
@@ -1497,7 +1499,7 @@ ul, ol {
 /* --- CEO Greeting Section --- */
 .ceo-greeting {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 1fr;
   gap: 60px;
   align-items: start;
 }
@@ -1813,6 +1815,8 @@ ul, ol {
   font-size: 0.92rem;
   color: var(--dark);
   font-weight: 500;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .application-item-value a {
@@ -1821,6 +1825,34 @@ ul, ol {
 
 .application-item-value a:hover {
   text-decoration: underline;
+}
+
+/* Career grids are defined after the earlier responsive block,
+   so these mobile rules must follow the base career styles. */
+@media (max-width: 768px) {
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .application-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .job-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .application-info {
+    padding: 28px;
+  }
 }
 
 .application-note {
