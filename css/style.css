@@ -1253,37 +1253,33 @@ ul, ol {
 
 @media (max-width: 768px) {
   .header-inner {
+    position: relative;
     height: auto;
     min-height: 84px;
     padding: 8px 16px;
     gap: 12px;
-    /* Second row for the distributor badge (see .header-end below). */
-    flex-wrap: wrap;
   }
 
-  /* Distributor badge: keep it visible on mobile, but as a full-width
-     second row under the logo/toggle instead of beside them. In the
-     single-row layout it would overlap the logo (logo ~180px + toggle
-     40px + badge ~230px > 360px viewport), which is why it was hidden. */
-  .header-end {
-    order: 3;
-    flex-basis: 100%;
-    align-items: flex-start;
-    margin-left: 0;
-  }
-
+  /* Distributor badge: show it at the top-right, above the hamburger
+     toggle, in the same spot as desktop. It is taken out of flow so it
+     cannot push or overlap the logo: the badge (~10px tall) sits in the
+     top strip above the CI image, and its left edge stays right of the
+     group logo (125px wide at 12px height). In-flow placement would
+     overlap the logo, which is why it was previously display:none. */
   .header-tag {
+    position: absolute;
+    top: 8px;
+    right: 16px;
     display: block;
-    font-size: 0.72rem;
-    text-align: left;
+    font-size: 0.62rem;
+    text-align: right;
     padding-right: 0;
+    white-space: nowrap;
+    z-index: 2;
   }
 
-  /* The badge now lives in the second row; hide the duplicate under
-     the logo so it appears exactly once. The footer badge is unaffected
-     (it is not inside .logo-wrap). */
-  .logo-wrap > .logo-sub {
-    display: none;
+  .header-end {
+    margin-left: 0;
   }
 
   .logo-wrap {
