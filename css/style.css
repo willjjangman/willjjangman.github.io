@@ -1257,14 +1257,33 @@ ul, ol {
     min-height: 84px;
     padding: 8px 16px;
     gap: 12px;
+    /* Second row for the distributor badge (see .header-end below). */
+    flex-wrap: wrap;
+  }
+
+  /* Distributor badge: keep it visible on mobile, but as a full-width
+     second row under the logo/toggle instead of beside them. In the
+     single-row layout it would overlap the logo (logo ~180px + toggle
+     40px + badge ~230px > 360px viewport), which is why it was hidden. */
+  .header-end {
+    order: 3;
+    flex-basis: 100%;
+    align-items: flex-start;
+    margin-left: 0;
   }
 
   .header-tag {
-    display: none;
+    display: block;
+    font-size: 0.72rem;
+    text-align: left;
+    padding-right: 0;
   }
 
-  .header-end {
-    margin-left: 0;
+  /* The badge now lives in the second row; hide the duplicate under
+     the logo so it appears exactly once. The footer badge is unaffected
+     (it is not inside .logo-wrap). */
+  .logo-wrap > .logo-sub {
+    display: none;
   }
 
   .logo-wrap {
