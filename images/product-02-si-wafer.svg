@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="12인치(300mm) 실리콘 웨이퍼 2장이 받침대 위에 떠 있는 모습">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3d2e0"/>
+      <stop offset="1" stop-color="#8fa6bd"/>
+    </linearGradient>
+    <linearGradient id="pedestal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8edf2"/>
+      <stop offset="0.12" stop-color="#c9d3de"/>
+      <stop offset="0.5" stop-color="#7e8fa3"/>
+      <stop offset="1" stop-color="#3d4a5c"/>
+    </linearGradient>
+    <linearGradient id="waferFront" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef3f8"/>
+      <stop offset="0.55" stop-color="#c2d0de"/>
+      <stop offset="1" stop-color="#9fb0c2"/>
+    </linearGradient>
+    <linearGradient id="waferSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#aebecf"/>
+      <stop offset="0.5" stop-color="#7d8ea3"/>
+      <stop offset="1" stop-color="#5a6b80"/>
+    </linearGradient>
+    <radialGradient id="waferShadow" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#4a5a6e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#4a5a6e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="460" fill="url(#bg)"/>
+  <rect x="0" y="430" width="800" height="30" fill="#7e93a9" opacity="0.45"/>
+
+  <!-- Pedestal (cylinder) -->
+  <path d="M110 235 L690 235 L690 460 L110 460 Z" fill="url(#pedestal)"/>
+  <ellipse cx="400" cy="235" rx="290" ry="26" fill="#eef2f6"/>
+  <ellipse cx="400" cy="235" rx="290" ry="26" fill="none" stroke="#aebbc9" stroke-width="1"/>
+
+  <!-- Back wafer (tilted ellipse) -->
+  <ellipse cx="545" cy="150" rx="118" ry="132" transform="rotate(24 545 150)" fill="url(#waferSide)"/>
+  <ellipse cx="545" cy="150" rx="118" ry="132" transform="rotate(24 545 150)" fill="none" stroke="#e6edf4" stroke-width="2" stroke-opacity="0.8"/>
+  <ellipse cx="545" cy="150" rx="62" ry="92" transform="rotate(24 545 150)" fill="url(#waferShadow)"/>
+
+  <!-- Front wafer (circle) -->
+  <circle cx="300" cy="140" r="118" fill="url(#waferFront)"/>
+  <circle cx="300" cy="140" r="118" fill="none" stroke="#f2f6fa" stroke-width="2" stroke-opacity="0.9"/>
+  <ellipse cx="268" cy="108" rx="58" ry="34" fill="#ffffff" opacity="0.35"/>
+</svg>

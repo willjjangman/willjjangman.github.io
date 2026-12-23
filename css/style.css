@@ -202,6 +202,15 @@ ul, ol {
   margin-left: 3px;
 }
 
+/* Distributor phrase: keep the site's main font and a true 700 bold.
+   Without this, <strong>'s UA `bolder` steps the parent's 600 up to 900,
+   which renders as an over-heavy faux/black weight. */
+.header-tag strong,
+.logo-sub strong {
+  font-family: var(--font-main);
+  font-weight: 700;
+}
+
 .logo img {
   display: block;
   height: 44px;
@@ -644,9 +653,12 @@ ul, ol {
   border-color: var(--primary-light);
 }
 
+/* Fixed height + no shrink: the image bottom border must sit at the
+   same y in every card of a row, regardless of sibling card heights. */
 .product-card-image {
   width: 100%;
   height: 180px;
+  flex-shrink: 0;
   object-fit: cover;
   object-position: center;
   background: var(--gray-100);
@@ -686,6 +698,20 @@ ul, ol {
   font-weight: 700;
   color: var(--dark);
   line-height: 1.4;
+  /* Reserve TWO 1.05rem line boxes (47.04px) for every title so the
+     header bottom border aligns across cards even when a long title
+     wraps to a second line (e.g. Product 1 "RISC-V 팹리스 · HMI/엣지 AI SoC")
+     or uses the smaller --compact size (0.9rem line box is only 20.16px).
+     One-line titles simply get the same reserved height. */
+  min-height: 48px;
+}
+
+/* Long titles that would wrap to a second line in the 4-column grid
+   (e.g. Product 6) use a slightly smaller size so the header stays
+   one line high and aligned with the other cards. */
+.product-card-title--compact {
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 .product-card-body {
