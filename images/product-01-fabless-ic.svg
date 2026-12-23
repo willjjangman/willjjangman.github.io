@@ -58,7 +58,7 @@
   <!-- Software Platform -->
   <rect x="30" y="292" width="740" height="62" rx="4" fill="url(#panel)" stroke="#4dd8ff" stroke-width="1.5"/>
   <text x="400" y="318" text-anchor="middle" font-family="'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" font-weight="700" fill="#ffffff">Software Platform:</text>
-  <text x="400" y="342" text-anchor="middle" font-family="'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#eaf4ff">Control, Connection, Multi-Media, Smart Computing...</text>
+  <text x="400" y="342" text-anchor="middle" font-family="'Segoe UI','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="15" fill="#eaf4ff">Control, Connection, Multimedia, Smart Computing...</text>
 
   <!-- Hardware Platform -->
   <rect x="30" y="368" width="740" height="82" rx="4" fill="url(#panel)" stroke="#4dd8ff" stroke-width="1.5"/>
