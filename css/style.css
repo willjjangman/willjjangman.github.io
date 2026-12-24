@@ -147,6 +147,26 @@ ul, ol {
   margin-left: auto;
 }
 
+.header-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  /* Align the distributor phrase and the group CI with the last nav-link text
+     (e.g. "Contact"). The last link carries 18px right padding. */
+  padding-right: 18px;
+}
+
+.header-group-logo {
+  display: block;
+  height: 14px;
+  width: auto;
+  /* sambo-motors-group-company-ci.png is 417x40 with 2px right padding.
+     At 14px height that inset is 0.7px, so nudge the image to line the
+     visible mark up with the final "r" of Distributor. */
+  margin-right: -0.7px;
+}
+
 .header-tag {
   font-size: 0.68rem;
   font-weight: 600;
@@ -155,10 +175,6 @@ ul, ol {
   white-space: nowrap;
   line-height: 1;
   text-align: right;
-  /* Align the text's right edge with the last nav-link's text (e.g. "Contact"),
-     not with the nav-link box: .header-end is flex-end aligned to the nav,
-     whose last link carries 18px right padding (see .nav-link). */
-  padding-right: 18px;
 }
 
 /* Logo */
@@ -167,6 +183,7 @@ ul, ol {
   flex-direction: column;
   align-items: flex-start;
   flex-shrink: 0;
+  width: fit-content;
 }
 
 .logo {
@@ -187,10 +204,17 @@ ul, ol {
   color: var(--primary);
   letter-spacing: 0.03em;
   margin-top: 2px;
-  /* Align left edge with ci-logo.png content (line 1):
-     14px left pad / 912px width = 1.54% of the CI image width. */
-  margin-left: 1.54%;
   white-space: nowrap;
+}
+
+/* Header phrase sits under the CI and ends at the "L" of INTERNATIONAL.
+   ci-logo.png is 912px wide with 46px right padding (5.044%). */
+.header .logo-sub {
+  width: 100%;
+  margin-left: 0;
+  text-align: right;
+  padding-right: 5.044%;
+  box-sizing: border-box;
 }
 
 .logo-sub--footer {
@@ -1263,6 +1287,14 @@ ul, ol {
   /* Mobile header is too narrow for the logo and the full distributor
      phrase to share one row. Keep the phrase on its own top strip,
      right-aligned above the hamburger, and start the logo below it. */
+  .header-brand {
+    padding-right: 0;
+  }
+
+  .header-group-logo {
+    display: none;
+  }
+
   .header-tag {
     position: absolute;
     top: 6px;
@@ -1307,6 +1339,10 @@ ul, ol {
 
   .logo-sub {
     font-size: 0.58rem;
+  }
+
+  .header .logo-sub {
+    padding-right: 5.044%;
   }
 
   .section {
