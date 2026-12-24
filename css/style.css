@@ -1279,34 +1279,43 @@ ul, ol {
   .header-inner {
     position: relative;
     height: auto;
-    min-height: 104px;
-    padding: 24px 16px 8px;
+    min-height: 118px;
+    padding: 36px 16px 8px;
     gap: 12px;
   }
 
   /* Mobile header is too narrow for the logo and the full distributor
-     phrase to share one row. Keep the phrase on its own top strip,
-     right-aligned above the hamburger, and start the logo below it. */
+     phrase to share one row. Keep the group CI and phrase on the top
+     strip, right-aligned above the hamburger, and start the logo below. */
   .header-brand {
+    position: absolute;
+    top: 4px;
+    right: 16px;
+    left: auto;
     padding-right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    z-index: 2;
   }
 
   .header-group-logo {
-    display: none;
+    display: block;
+    height: 11px;
+    width: auto;
+    /* 2px right pad on a 40px-tall image, scaled to 11px height. */
+    margin-right: -0.55px;
   }
 
   .header-tag {
-    position: absolute;
-    top: 6px;
-    left: 16px;
-    right: 16px;
+    position: static;
     display: block;
     font-size: 0.62rem;
     line-height: 1.2;
     text-align: right;
     padding-right: 0;
     white-space: nowrap;
-    z-index: 2;
   }
 
   .header-end {
@@ -1355,7 +1364,7 @@ ul, ol {
 
   .hero {
     min-height: auto;
-    padding: 136px 0 80px;
+    padding: 150px 0 80px;
   }
 
   .hero h1 {
@@ -1375,7 +1384,7 @@ ul, ol {
   }
 
   .page-hero {
-    padding: 136px 0 60px;
+    padding: 150px 0 60px;
   }
 
   .page-hero h1 {
