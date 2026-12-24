@@ -190,6 +190,94 @@
     });
   }
 
+  // Footer phrase must end on the visible right edge of the SAMBO CI.
+  // ci-logo.png is 912px wide; opaque content runs from x=14 through x=865.
+  const FOOTER_CI_CONTENT_LEFT = 14 / 912;
+  const FOOTER_CI_CONTENT_RIGHT = 866 / 912;
+
+  function measurePhraseWidth(text) {
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    return range.getBoundingClientRect().width;
+  }
+
+  function fitFooterDistributorPhrase() {
+    const phrase = document.querySelector('.logo-sub--footer');
+    if (!phrase) return;
+
+    const brand = phrase.closest('.footer-brand');
+    const ci = brand && brand.querySelector('.logo img:not(.logo-group)');
+    const text = phrase.querySelector('strong') || phrase;
+    if (!brand || !ci) return;
+
+    const ciRect = ci.getBoundingClientRect();
+    if (ciRect.width < 1) return;
+
+    const brandRect = brand.getBoundingClientRect();
+    const contentLeft = ciRect.left + ciRect.width * FOOTER_CI_CONTENT_LEFT;
+    const contentRight = ciRect.left + ciRect.width * FOOTER_CI_CONTENT_RIGHT;
+    const targetWidth = contentRight - contentLeft;
+    if (targetWidth < 1) return;
+
+    phrase.style.marginLeft = Math.max(0, contentLeft - brandRect.left) + 'px';
+    phrase.style.width = targetWidth + 'px';
+    phrase.style.textAlign = 'right';
+    phrase.style.fontSize = '';
+    phrase.style.letterSpacing = '';
+
+    const baseSize = parseFloat(window.getComputedStyle(phrase).fontSize);
+    let size = baseSize;
+    phrase.style.fontSize = size + 'px';
+    let width = measurePhraseWidth(text);
+
+    if (width > targetWidth && width > 0) {
+      size = baseSize * (targetWidth / width);
+      phrase.style.fontSize = size + 'px';
+      width = measurePhraseWidth(text);
+    }
+
+    let guard = 0;
+    while (width > targetWidth + 0.15 && size > 6 && guard < 40) {
+      size -= 0.05;
+      phrase.style.fontSize = size + 'px';
+      width = measurePhraseWidth(text);
+      guard += 1;
+    }
+
+    // Keep the natural letter spacing. Right-align the phrase so its
+    // right edge sits on the CI right edge even when the text is shorter.
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const textRight = range.getBoundingClientRect().right;
+    const shift = contentRight - textRight;
+    if (Math.abs(shift) > 0.05) {
+      const currentLeft = parseFloat(phrase.style.marginLeft) || 0;
+      phrase.style.marginLeft = (currentLeft + shift) + 'px';
+    }
+  }
+
+  function initFooterDistributorFit() {
+    const phrase = document.querySelector('.logo-sub--footer');
+    if (!phrase) return;
+
+    const ci = document.querySelector('.footer-brand .logo img:not(.logo-group)');
+    const run = function () {
+      fitFooterDistributorPhrase();
+    };
+
+    run();
+    if (ci && !ci.complete) {
+      ci.addEventListener('load', run);
+    }
+    window.addEventListener('resize', run);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(run);
+    }
+    if (window.ResizeObserver && ci) {
+      new ResizeObserver(run).observe(ci);
+    }
+  }
+
   // --- Initialize ---
   function init() {
     // Header scroll
@@ -209,6 +297,9 @@
 
     // Contact form
     initContactForm();
+
+    // Fit the footer distributor phrase to the CI width
+    initFooterDistributorFit();
 
     // Set current year in footer
     const yearSpans = document.querySelectorAll('.footer-bottom span:first-child');

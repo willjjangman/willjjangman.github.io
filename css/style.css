@@ -159,14 +159,25 @@ ul, ol {
   padding-right: 18px;
 }
 
+.header-group-link {
+  display: block;
+  line-height: 0;
+  text-decoration: none;
+  /* sambo-motors-group-company-ci.png is 417x40 with 2px right padding.
+     At 14px height that inset is 0.7px, so nudge the link to line the
+     visible mark up with the last nav-link text. */
+  margin-right: -0.7px;
+}
+
+.header-group-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .header-group-logo {
   display: block;
   height: 14px;
   width: auto;
-  /* sambo-motors-group-company-ci.png is 417x40 with 2px right padding.
-     At 14px height that inset is 0.7px, so nudge the image to line the
-     visible mark up with the last nav-link text. */
-  margin-right: -0.7px;
 }
 
 /* Logo */
@@ -196,6 +207,7 @@ ul, ol {
   color: var(--primary);
   letter-spacing: 0.03em;
   margin-top: 2px;
+  line-height: 1;
   white-space: nowrap;
 }
 
@@ -204,6 +216,11 @@ ul, ol {
 .header .logo-sub {
   width: 100%;
   margin-left: 0;
+  /* ci-logo.png is 157px tall with 15px transparent pad under the mark.
+     At the 44px header height that pad is about 4px, so pull the phrase up
+     until roughly 1px remains between the CI and the letters. */
+  margin-top: -3px;
+  line-height: 1;
   text-align: right;
   padding-right: 5.044%;
   box-sizing: border-box;
@@ -211,11 +228,17 @@ ul, ol {
 
 .logo-sub--footer {
   color: rgba(255,255,255,0.6);
-  margin-top: 4px;
+  /* Footer CI is 36px tall, so the same 15/157 pad is about 3.4px. */
+  margin-top: -2px;
   margin-bottom: 4px;
-  /* Footer CI width is 209px, so 1.54% = 3.2px. Use px here because a
-     percentage would resolve against .footer-brand, not the CI image. */
-  margin-left: 3px;
+  line-height: 1;
+  /* ci-logo.png content starts at x=14/912. At the 36px footer height
+     that inset is about 3.2px. JS then matches the phrase to the
+     visible CI width so the last letter ends on the same right edge. */
+  margin-left: 3.2px;
+  width: max-content;
+  max-width: 100%;
+  text-align: right;
 }
 
 /* Distributor phrase: keep the site's main font and a true 700 bold.
@@ -763,6 +786,10 @@ ul, ol {
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 16px;
+  /* Two tag rows: 4px padding * 2 + line box, plus the 6px gap.
+     A third row must not increase the card height. */
+  max-height: 62px;
+  overflow: hidden;
 }
 
 .product-tag {
@@ -777,6 +804,10 @@ ul, ol {
 .product-card-footer {
   padding: 16px 24px;
   border-top: 1px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .product-card-link {
@@ -1012,6 +1043,17 @@ ul, ol {
   transition: var(--transition);
 }
 
+a.feature-card {
+  display: block;
+  color: inherit;
+  cursor: pointer;
+}
+
+a.feature-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .feature-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
@@ -1117,7 +1159,7 @@ ul, ol {
 }
 
 .footer-brand .logo {
-  margin-bottom: 8px;
+  margin-bottom: 0;
   gap: 4px;
 }
 
@@ -1290,12 +1332,14 @@ ul, ol {
     z-index: 2;
   }
 
+  .header-group-link {
+    margin-right: -0.55px;
+  }
+
   .header-group-logo {
     display: block;
     height: 11px;
     width: auto;
-    /* 2px right pad on a 40px-tall image, scaled to 11px height. */
-    margin-right: -0.55px;
   }
 
   .header-end {
@@ -1331,6 +1375,8 @@ ul, ol {
   }
 
   .header .logo-sub {
+    /* Mobile CI is at most 32px tall, so the transparent bottom pad is about 3px. */
+    margin-top: -2px;
     padding-right: 5.044%;
   }
 
