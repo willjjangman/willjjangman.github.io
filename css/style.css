@@ -149,11 +149,13 @@ ul, ol {
 
 .header-brand {
   display: flex;
-  flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
-  /* Align the distributor phrase and the group CI with the last nav-link text
-     (e.g. "Contact"). The last link carries 18px right padding. */
+  justify-content: flex-end;
+  /* The brand slot used to stack the group CI above the distributor
+     phrase. The phrase is gone, so keep that slot and sit the CI on
+     the line the phrase occupied. 18px matches the last nav-link padding
+     so the mark lines up with "Contact". */
+  min-height: 29px;
   padding-right: 18px;
 }
 
@@ -163,18 +165,8 @@ ul, ol {
   width: auto;
   /* sambo-motors-group-company-ci.png is 417x40 with 2px right padding.
      At 14px height that inset is 0.7px, so nudge the image to line the
-     visible mark up with the final "r" of Distributor. */
+     visible mark up with the last nav-link text. */
   margin-right: -0.7px;
-}
-
-.header-tag {
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--primary);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  line-height: 1;
-  text-align: right;
 }
 
 /* Logo */
@@ -229,7 +221,6 @@ ul, ol {
 /* Distributor phrase: keep the site's main font and a true 700 bold.
    Without this, <strong>'s UA `bolder` steps the parent's 600 up to 900,
    which renders as an over-heavy faux/black weight. */
-.header-tag strong,
 .logo-sub strong {
   font-family: var(--font-main);
   font-weight: 700;
@@ -1284,19 +1275,18 @@ ul, ol {
     gap: 12px;
   }
 
-  /* Mobile header is too narrow for the logo and the full distributor
-     phrase to share one row. Keep the group CI and phrase on the top
-     strip, right-aligned above the hamburger, and start the logo below. */
+  /* The top-right strip keeps only the group CI, on the line the
+     distributor phrase used to occupy, above the hamburger. */
   .header-brand {
     position: absolute;
-    top: 4px;
+    top: 18px;
     right: 16px;
     left: auto;
+    min-height: 0;
     padding-right: 0;
     display: flex;
-    flex-direction: column;
     align-items: flex-end;
-    gap: 3px;
+    justify-content: flex-end;
     z-index: 2;
   }
 
@@ -1306,16 +1296,6 @@ ul, ol {
     width: auto;
     /* 2px right pad on a 40px-tall image, scaled to 11px height. */
     margin-right: -0.55px;
-  }
-
-  .header-tag {
-    position: static;
-    display: block;
-    font-size: 0.62rem;
-    line-height: 1.2;
-    text-align: right;
-    padding-right: 0;
-    white-space: nowrap;
   }
 
   .header-end {
