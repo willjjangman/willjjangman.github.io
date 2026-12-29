@@ -36,6 +36,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  /* Keep the header width stable when one page scrolls and the next does not. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -153,20 +155,21 @@ ul, ol {
   justify-content: flex-end;
   /* The brand slot used to stack the group CI above the distributor
      phrase. The phrase is gone, so keep that slot and sit the CI on
-     the line the phrase occupied. 18px matches the last nav-link padding
-     so the mark lines up with "Contact". */
+     the line the phrase occupied. The last nav item is the groupware
+     button, so the mark lines up with that button's right edge. */
   min-height: 29px;
-  padding-right: 18px;
+  padding-right: 0;
 }
 
 .header-group-link {
   display: block;
   line-height: 0;
   text-decoration: none;
-  /* sambo-motors-group-company-ci.png is 417x40 with 2px right padding.
-     At 14px height that inset is 0.7px, so nudge the link to line the
-     visible mark up with the last nav-link text. */
-  margin-right: -0.7px;
+  margin-right: 0;
+  /* The solid CI stroke ends 3/40 of the rendered height inside the image.
+     Apply that shift in CSS so navigation does not slide the mark after paint. */
+  transform: translateX(calc(14px * 3 / 40));
+  transition: none;
 }
 
 .header-group-link:focus-visible {
@@ -211,8 +214,8 @@ ul, ol {
   white-space: nowrap;
 }
 
-/* Header phrase sits under the CI and ends at the "L" of INTERNATIONAL.
-   ci-logo.png is 912px wide with 46px right padding (5.044%). */
+/* Header and footer phrases are fitted by JS to the visible CI width
+   so the first and last letters stay on the CI content edges. */
 .header .logo-sub {
   width: 100%;
   margin-left: 0;
@@ -221,8 +224,8 @@ ul, ol {
      until roughly 1px remains between the CI and the letters. */
   margin-top: -3px;
   line-height: 1;
-  text-align: right;
-  padding-right: 5.044%;
+  text-align: left;
+  padding-right: 0;
   box-sizing: border-box;
 }
 
@@ -232,13 +235,10 @@ ul, ol {
   margin-top: -2px;
   margin-bottom: 4px;
   line-height: 1;
-  /* ci-logo.png content starts at x=14/912. At the 36px footer height
-     that inset is about 3.2px. JS then matches the phrase to the
-     visible CI width so the last letter ends on the same right edge. */
-  margin-left: 3.2px;
-  width: max-content;
+  margin-left: 0;
+  width: 100%;
   max-width: 100%;
-  text-align: right;
+  text-align: left;
 }
 
 /* Distributor phrase: keep the site's main font and a true 700 bold.
@@ -311,6 +311,21 @@ ul, ol {
 
 .nav-link.active {
   font-weight: 600;
+}
+
+.nav-link--groupware {
+  margin-left: 4px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.nav-link--groupware:hover,
+.nav-link--groupware:focus-visible {
+  background: var(--primary-dark);
+  color: var(--white);
 }
 
 /* Dropdown */
@@ -1170,9 +1185,9 @@ a.feature-card:focus-visible {
 
 .footer-brand .logo img.logo-group {
   height: 12px;
-  /* Footer CI width is 294px (36px height), so 4.56% = 13.4px. Use px here
-     because a percentage would resolve against .footer-brand, not the CI image. */
-  margin-right: 13px;
+  /* Line the solid COMPANY stroke up with the SAMBO CI content right edge.
+     The 36px CI keeps a 46/157 transparent pad; the 12px COMPANY mark keeps 3/40. */
+  margin-right: calc(36px * 46 / 157 - 12px * 3 / 40);
 }
 
 .footer-col h4 {
@@ -1308,6 +1323,21 @@ a.feature-card:focus-visible {
   }
 }
 
+@media (max-width: 840px) and (min-width: 769px) {
+  .nav {
+    gap: 2px;
+  }
+
+  .nav-link {
+    padding: 10px 12px;
+  }
+
+  .nav-link--groupware {
+    margin-left: 2px;
+    padding: 8px 12px;
+  }
+}
+
 @media (max-width: 768px) {
   .header-inner {
     position: relative;
@@ -1333,7 +1363,9 @@ a.feature-card:focus-visible {
   }
 
   .header-group-link {
-    margin-right: -0.55px;
+    margin-right: 0;
+    transform: translateX(calc(11px * 3 / 40));
+    transition: none;
   }
 
   .header-group-logo {
@@ -1370,6 +1402,11 @@ a.feature-card:focus-visible {
     max-width: 100%;
   }
 
+  .footer-brand .logo img.logo-group {
+    /* Mobile CI is capped at 32px, so use that height for the same right edge. */
+    margin-right: calc(32px * 46 / 157 - 12px * 3 / 40);
+  }
+
   .logo-sub {
     font-size: 0.58rem;
   }
@@ -1377,7 +1414,7 @@ a.feature-card:focus-visible {
   .header .logo-sub {
     /* Mobile CI is at most 32px tall, so the transparent bottom pad is about 3px. */
     margin-top: -2px;
-    padding-right: 5.044%;
+    padding-right: 0;
   }
 
   .section {
@@ -1484,6 +1521,16 @@ a.feature-card:focus-visible {
   .nav-link.active {
     color: var(--primary);
     background: var(--gray-100);
+  }
+
+  .nav-link--groupware,
+  .nav-link--groupware:hover,
+  .nav-link--groupware:focus-visible {
+    justify-content: center;
+    margin: 8px 0 0;
+    padding: 14px 20px;
+    background: var(--primary);
+    color: var(--white);
   }
 
   .nav-dropdown {

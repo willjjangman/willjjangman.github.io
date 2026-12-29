@@ -190,10 +190,10 @@
     });
   }
 
-  // Footer phrase must end on the visible right edge of the SAMBO CI.
+  // Phrase edges must match the visible SAMBO CI.
   // ci-logo.png is 912px wide; opaque content runs from x=14 through x=865.
-  const FOOTER_CI_CONTENT_LEFT = 14 / 912;
-  const FOOTER_CI_CONTENT_RIGHT = 866 / 912;
+  const CI_CONTENT_LEFT = 14 / 912;
+  const CI_CONTENT_RIGHT = 866 / 912;
 
   function measurePhraseWidth(text) {
     const range = document.createRange();
@@ -201,80 +201,172 @@
     return range.getBoundingClientRect().width;
   }
 
-  function fitFooterDistributorPhrase() {
-    const phrase = document.querySelector('.logo-sub--footer');
-    if (!phrase) return;
+  function fitDistributorPhrase(phrase, ci) {
+    if (!phrase || !ci) return;
 
-    const brand = phrase.closest('.footer-brand');
-    const ci = brand && brand.querySelector('.logo img:not(.logo-group)');
     const text = phrase.querySelector('strong') || phrase;
-    if (!brand || !ci) return;
+    const parent = phrase.parentElement;
+    if (!parent) return;
 
     const ciRect = ci.getBoundingClientRect();
     if (ciRect.width < 1) return;
 
-    const brandRect = brand.getBoundingClientRect();
-    const contentLeft = ciRect.left + ciRect.width * FOOTER_CI_CONTENT_LEFT;
-    const contentRight = ciRect.left + ciRect.width * FOOTER_CI_CONTENT_RIGHT;
+    const parentRect = parent.getBoundingClientRect();
+    const contentLeft = ciRect.left + ciRect.width * CI_CONTENT_LEFT;
+    const contentRight = ciRect.left + ciRect.width * CI_CONTENT_RIGHT;
     const targetWidth = contentRight - contentLeft;
     if (targetWidth < 1) return;
 
-    phrase.style.marginLeft = Math.max(0, contentLeft - brandRect.left) + 'px';
+    phrase.style.marginLeft = (contentLeft - parentRect.left) + 'px';
     phrase.style.width = targetWidth + 'px';
-    phrase.style.textAlign = 'right';
+    phrase.style.maxWidth = targetWidth + 'px';
+    phrase.style.textAlign = 'left';
+    phrase.style.paddingRight = '0px';
     phrase.style.fontSize = '';
     phrase.style.letterSpacing = '';
 
     const baseSize = parseFloat(window.getComputedStyle(phrase).fontSize);
+    const baseSpacing = parseFloat(window.getComputedStyle(phrase).letterSpacing) || 0;
     let size = baseSize;
     phrase.style.fontSize = size + 'px';
     let width = measurePhraseWidth(text);
 
-    if (width > targetWidth && width > 0) {
+    if (width > 0) {
       size = baseSize * (targetWidth / width);
       phrase.style.fontSize = size + 'px';
       width = measurePhraseWidth(text);
     }
 
+    // Keep the original tracking. Nudge font size until the phrase
+    // width matches the CI, including after browser zoom.
     let guard = 0;
-    while (width > targetWidth + 0.15 && size > 6 && guard < 40) {
-      size -= 0.05;
+    while (Math.abs(width - targetWidth) > 0.25 && size > 6 && guard < 40) {
+      size += (targetWidth - width) / Math.max(width, 1) * size;
       phrase.style.fontSize = size + 'px';
       width = measurePhraseWidth(text);
       guard += 1;
     }
 
-    // Keep the natural letter spacing. Right-align the phrase so its
-    // right edge sits on the CI right edge even when the text is shorter.
+    // Close a leftover subpixel gap without collapsing the letters.
+    const gaps = Math.max(1, (text.textContent || '').trim().length - 1);
+    let spacing = baseSpacing;
+    guard = 0;
+    while (Math.abs(width - targetWidth) > 0.2 && guard < 8) {
+      spacing += (targetWidth - width) / gaps;
+      phrase.style.letterSpacing = spacing + 'px';
+      width = measurePhraseWidth(text);
+      guard += 1;
+    }
+
     const range = document.createRange();
     range.selectNodeContents(text);
-    const textRight = range.getBoundingClientRect().right;
-    const shift = contentRight - textRight;
+    const textLeft = range.getBoundingClientRect().left;
+    const shift = contentLeft - textLeft;
     if (Math.abs(shift) > 0.05) {
       const currentLeft = parseFloat(phrase.style.marginLeft) || 0;
       phrase.style.marginLeft = (currentLeft + shift) + 'px';
     }
   }
 
-  function initFooterDistributorFit() {
-    const phrase = document.querySelector('.logo-sub--footer');
-    if (!phrase) return;
+  function layoutLeft(el) {
+    let x = 0;
+    let node = el;
+    while (node) {
+      x += node.offsetLeft;
+      node = node.offsetParent;
+    }
+    return x;
+  }
 
-    const ci = document.querySelector('.footer-brand .logo img:not(.logo-group)');
+  function alignHeaderGroupCi() {
+    const logo = document.querySelector('.header-group-logo');
+    const link = document.querySelector('.header-group-link');
+    const inner = document.querySelector('.header-inner');
+    const button = document.querySelector('.nav-link--groupware');
+    if (!logo || !link || !inner || !logo.naturalWidth) return;
+
+    const logoWidth = logo.offsetWidth;
+    if (logoWidth < 1) return;
+
+    // offsetLeft ignores the alignment transform, so repeated runs stay stable.
+    // The last solid CI column ends at 414/417 of the image width.
+    const paintedRight = layoutLeft(logo) + logoWidth * (414 / logo.naturalWidth);
+    let targetRight;
+
+    if (window.matchMedia('(max-width: 768px)').matches || !button) {
+      const padRight = parseFloat(window.getComputedStyle(inner).paddingRight) || 0;
+      targetRight = layoutLeft(inner) + inner.offsetWidth - padRight;
+    } else {
+      targetRight = layoutLeft(button) + button.offsetWidth;
+    }
+
+    const shift = targetRight - paintedRight;
+    const current = new DOMMatrix(window.getComputedStyle(link).transform).m41;
+    if (Math.abs(shift - current) < 0.05) return;
+    link.style.transform = 'translateX(' + shift + 'px)';
+  }
+
+  function initHeaderGroupCiAlign() {
+    const logo = document.querySelector('.header-group-logo');
+    const button = document.querySelector('.nav-link--groupware');
     const run = function () {
-      fitFooterDistributorPhrase();
+      alignHeaderGroupCi();
+    };
+
+    const schedule = function () {
+      run();
+      requestAnimationFrame(function () {
+        run();
+        requestAnimationFrame(run);
+      });
+    };
+
+    schedule();
+    window.addEventListener('load', schedule);
+    if (logo && !logo.complete) {
+      logo.addEventListener('load', schedule);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(schedule);
+    }
+    if (window.ResizeObserver) {
+      if (logo) new ResizeObserver(schedule).observe(logo);
+      if (button) new ResizeObserver(schedule).observe(button);
+    }
+    window.addEventListener('resize', schedule);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', schedule);
+    }
+  }
+
+  function initDistributorFit() {
+    const pairs = [
+      [document.querySelector('.header .logo-sub'), document.querySelector('.header .logo img')],
+      [document.querySelector('.logo-sub--footer'), document.querySelector('.footer-brand .logo img:not(.logo-group)')]
+    ];
+
+    const run = function () {
+      pairs.forEach(function (pair) {
+        fitDistributorPhrase(pair[0], pair[1]);
+      });
     };
 
     run();
-    if (ci && !ci.complete) {
-      ci.addEventListener('load', run);
-    }
+    pairs.forEach(function (pair) {
+      const ci = pair[1];
+      if (ci && !ci.complete) {
+        ci.addEventListener('load', run);
+      }
+      if (window.ResizeObserver && ci) {
+        new ResizeObserver(run).observe(ci);
+      }
+    });
     window.addEventListener('resize', run);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', run);
+    }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(run);
-    }
-    if (window.ResizeObserver && ci) {
-      new ResizeObserver(run).observe(ci);
     }
   }
 
@@ -298,8 +390,11 @@
     // Contact form
     initContactForm();
 
-    // Fit the footer distributor phrase to the CI width
-    initFooterDistributorFit();
+    // Fit the header and footer distributor phrases to the CI width
+    initDistributorFit();
+
+    // Line the group CI visible right edge up with the groupware button
+    initHeaderGroupCiAlign();
 
     // Set current year in footer
     const yearSpans = document.querySelectorAll('.footer-bottom span:first-child');
