@@ -1357,9 +1357,26 @@ a.feature-card:focus-visible {
     min-height: 0;
     padding-right: 0;
     display: flex;
+    flex-direction: column;
     align-items: flex-end;
     justify-content: flex-end;
+    gap: 5px;
     z-index: 2;
+  }
+
+  /* Mobile groupware sits under the group CI, above the hamburger. */
+  .header-brand .nav-link--groupware,
+  .header-brand .nav-link--groupware:hover,
+  .header-brand .nav-link--groupware:focus-visible {
+    align-self: stretch;
+    justify-content: center;
+    margin: 0;
+    padding: 3px 8px;
+    font-size: 0.62rem;
+    line-height: 1.2;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--white);
   }
 
   .header-group-link {

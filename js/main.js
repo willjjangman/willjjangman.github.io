@@ -38,6 +38,26 @@
     });
   }
 
+  const groupwareLink = document.querySelector('.nav-link--groupware');
+  const groupwareItem = groupwareLink ? groupwareLink.closest('.nav-item') : null;
+  const headerBrand = document.querySelector('.header-brand');
+
+  function placeGroupwareLink() {
+    if (!groupwareLink || !groupwareItem || !headerBrand) return;
+
+    if (isMobileNav()) {
+      if (groupwareLink.parentElement !== headerBrand) {
+        headerBrand.appendChild(groupwareLink);
+      }
+      groupwareItem.hidden = true;
+    } else {
+      if (groupwareLink.parentElement !== groupwareItem) {
+        groupwareItem.appendChild(groupwareLink);
+      }
+      groupwareItem.hidden = false;
+    }
+  }
+
   function initMobileNav() {
     if (!navToggle || !nav) return;
 
@@ -383,6 +403,8 @@
 
     // Mobile nav
     initMobileNav();
+    placeGroupwareLink();
+    window.addEventListener('resize', placeGroupwareLink);
 
     // Fade-in animations
     initFadeIn();
