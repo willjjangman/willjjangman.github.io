@@ -203,7 +203,7 @@
 
       const mailtoLink =
         'mailto:sales@sambointnl.com?subject=' +
-        encodeURIComponent('[SAMBO INTERNATIONAL] ' + (subject || '문의') + ' - ' + name) +
+        encodeURIComponent('[삼보인터내셔널] ' + (subject || '문의') + ' - ' + name) +
         '&body=' + encodeURIComponent(mailtoBody);
 
       window.location.href = mailtoLink;
@@ -422,7 +422,7 @@
     const yearSpans = document.querySelectorAll('.footer-bottom span:first-child');
     const currentYear = new Date().getFullYear();
     yearSpans.forEach(function (span) {
-      span.textContent = '© ' + currentYear + ' SAMBO INTERNATIONAL. All rights reserved.';
+      span.textContent = '© ' + currentYear + ' 삼보인터내셔널. All rights reserved.';
     });
   }
 
